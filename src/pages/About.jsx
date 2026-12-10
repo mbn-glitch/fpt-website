@@ -3,7 +3,7 @@ import { useTranslation } from 'react-i18next';
 import SEO from '../components/SEO.jsx';
 import Section, { Eyebrow, SectionHeader } from '../components/ui/Section.jsx';
 import Button from '../components/ui/Button.jsx';
-import { entityLineNodes, localeLegal } from '../data/legal.js';
+import { LEGAL_STANDARD, localeLegal } from '../data/legal.js';
 import useAppLinks from '../hooks/useAppLinks.js';
 
 /** About — headline-dominant: h1 (the relationship line is the header's — owner decision 38-ب) + one primary action in the first screen (UXFW-014); principles; the three Fiper products (the Fiper Card row carries the owner's one sentence — decision 6); the entity line. No counters, no «12+ countries» (UXFW-005). */
@@ -86,7 +86,24 @@ export default function About() {
             </li>
           ))}
         </ul>
-        <p className="mt-10 text-center text-base text-tertiary" lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'}>{entityLineNodes(l)}</p>
+      </Section>
+
+      {/* LEGAL-STANDARD-ROLLOUT-1 (10 Dec 2026) — THE FULL measure of the unified legal standard: the opening paragraph and every country's block, letter for
+          letter from the ONE constant (src/data/legal-standard.json). The footer of every page links here (#legal). Arabic on the Arabic page, English elsewhere. */}
+      <Section id="legal" className="bg-card border-t border-subtle" aria-labelledby="about-legal-title">
+        <div lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'} data-legal-standard="full">
+          <h2 id="about-legal-title" className="text-2xl sm:text-3xl fpt-display" lang={i18n.language}>{t('footer.legal')}</h2>
+          <p className="mt-5 max-w-3xl text-base text-secondary leading-relaxed" data-legal-standard-part="intro">{LEGAL_STANDARD[l].intro}</p>
+          <ul className="mt-8 grid grid-cols-1 md:grid-cols-2 gap-5">
+            {LEGAL_STANDARD[l].blocks.map((b) => (
+              <li key={b.key} className="bg-bg border border-subtle rounded-2xl p-6 min-w-0" data-legal-standard-part={b.key}>
+                <h3 className="text-[13px] text-tertiary">{b.country}</h3>
+                {/* a block of more than one line opens with its company's name; a block of one line is an address. Every line is isolated (<bdi>): a Latin address inside the Arabic page keeps its own order («2408 Alphen aan den Rijn») */}
+                {b.lines.map((line, i) => <p key={line} className={i === 0 && b.lines.length > 1 ? 'mt-2 text-lg font-semibold leading-[1.3] break-words' : 'mt-2 text-base text-secondary leading-relaxed break-words'}><bdi>{line}</bdi></p>)}
+              </li>
+            ))}
+          </ul>
+        </div>
       </Section>
     </>
   );

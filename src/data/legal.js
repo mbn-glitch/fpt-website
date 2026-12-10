@@ -1,25 +1,30 @@
 /**
  * Legal facts of the public site — every value is copied from the platform's single source of truth (read-only):
- *   fpt-platform/config/legal.ts (LEGAL.entity, LEGAL.documents), fpt-platform/config/legal-texts/FPT-LEGAL-RISK.md § 2.1.
+ *   fpt-platform/config/legal-standard.json (the unified legal standard), fpt-platform/config/legal.ts (LEGAL.documents),
+ *   fpt-platform/config/legal-texts/FPT-LEGAL-RISK.md § 2.1.
  * The site never paraphrases a legal text; what is not published in the platform is not shown here.
  * UX-AUDIT-7 R1 — owner decisions 1–3 (1 Nov 2026); FPT-WEBSITE-DOMAIN — decisions 18 / 3-ب / 33-أ (4 Nov 2026): origins in src/config/site.js.
  */
-import { createElement } from 'react';
 import { APP_ORIGIN } from '../config/site.js';
 
-/** The ONE entity line — VERBATIM `LEGAL.entity.line` of fpt-platform/config/legal.ts, the same string the platform footer, the certificate,
- *  the statement, the legal pages and the foot of every e-mail render (owner decision 3-ب, 4 Nov 2026: one source, no site-specific wording).
- *  Gate: scripts/check-entity-line.mjs compares these two strings with the platform file when it is present and with their pinned sha256 always. */
-export const ENTITY_LINE = {
-  en: 'Fiper Global L.L.C-FZ — registered in the Meydan Free Zone, Dubai, United Arab Emirates (registration no. 2422384), Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai, U.A.E. Operating the Fiper Pro Traders (FPT) programme.',
-  ar: 'فايبر غلوبال ذ.م.م – منطقة حرة، مسجلة في منطقة ميدان الحرة، دبي، الإمارات العربية المتحدة (رقم التسجيل 2422384)، ميدان غراندستاند، الطابق السادس، شارع ميدان، ند الشبا، دبي — المشغّل لبرنامج فايبر برو تريدرز (FPT).',
-};
+/** LEGAL-STANDARD-ROLLOUT-1 (the command centre, 10 Dec 2026, from the owner's orders; the execution manager's word of 10 Dec 2026, 08:16) —
+ *  THE ONE CONSTANT of the group's unified legal standard: `legal-standard.json` is a BYTE COPY of fpt-platform/config/legal-standard.json
+ *  (sections 1 and 2 of the standard, letter for letter). Nothing of it is retyped or reworded here; the site only chooses WHICH of its parts a
+ *  surface draws. It replaces the old entity line (`LEGAL.entity.line`, owner decision 3-ب of 4 Nov 2026) on every page.
+ *  Gate: scripts/check-entity-line.mjs — the file's pinned sha256 always, its bytes against the platform checkout when that is present, and no
+ *  old entity wording anywhere in src/. */
+import STANDARD from './legal-standard.json';
+export const LEGAL_STANDARD = { ar: STANDARD.ar, en: STANDARD.en };
 
-/** WEBL-D16 (re-check R3, 12 Nov 2026): a dash INSIDE the entity sentence («… دبي — المشغّل لبرنامج…», «L.L.C-FZ — registered…») could start a line (Arabic footer on
- *  320 / 1366). The sentence is pinned verbatim, so its characters are not touched: at render time the word before each dash and the dash itself sit in one
- *  unbreakable span — the text content stays the verbatim line (gates: check-entity-line on the source, check-line-edges --dist on the rendered pages). */
-const DASH_GLUE = /(\S+ [—–])(?= )/;
-export const entityLineNodes = (l) => ENTITY_LINE[l].split(DASH_GLUE).map((part, i) => (i % 2 ? createElement('span', { key: i, className: 'whitespace-nowrap' }, part) : part));
+/** The company of THIS site's footer, in the standard's own classification (§ 5 ج): fptraders.app in the evaluation phase on simulated accounts — the
+ *  United Arab Emirates company. The funded account's company (Mauritius, § 5 أ) stands in the full text on the About page and is NOT drawn in the
+ *  footer of every page: this site's rule of 31 Oct 2026 (scripts/check-risk-line.mjs) kept a licence number off it, and adding one to every page is
+ *  not this head's to decide — it is one word here when the owner says so. */
+export const SITE_STANDARD_BLOCKS = ['uae'];
+export const standardBlock = (l, key) => LEGAL_STANDARD[l].blocks.find((b) => b.key === key);
+
+/** THE FOOTER MEASURE (§ 4): the opening paragraph, then the paragraph of the site's company; the link to the full text is the footer's. */
+export const standardFooter = (l) => ({ intro: LEGAL_STANDARD[l].intro, companies: SITE_STANDARD_BLOCKS.map((k) => standardBlock(l, k)) });
 
 /** Decision 2 — the simulated-accounts statement under the fixed risk line: Risk Disclosure Statement v1.0 § 2.1, verbatim (config/legal-texts/FPT-LEGAL-RISK.md). */
 export const SIMULATED_STATEMENT = {
@@ -37,10 +42,10 @@ export const LEGAL_DOCS = [
 ];
 export const legalUrl = (key, lang) => `${LEGAL_BASE}/${lang === 'ar' ? 'ar' : 'en'}/legal/${key}`;
 
-/** Registered address — config/legal.ts LEGAL.addresses.registered (verbatim). */
-export const REGISTERED_ADDRESS = {
-  en: ['Meydan Grandstand, 6th floor', 'Meydan Road, Nad Al Sheba', 'Dubai, U.A.E.'],
-  ar: ['ميدان غراندستاند، الطابق السادس', 'شارع ميدان، ند الشبا', 'دبي، الإمارات العربية المتحدة'],
-};
+/** The registered office of the contact page — the United Arab Emirates block of the standard, as it writes it: the company's name and its
+ *  «Address: …» line (the block's third line). */
+export const registeredOffice = (l) => { const b = standardBlock(l, 'uae'); return { name: b.lines[0], address: b.lines[2] }; };
+/** the address alone, for the map link (the English line without its «Address: » label and its closing full stop) */
+export const REGISTERED_ADDRESS_QUERY = registeredOffice('en').address.replace(/^Address:\s*/, '').replace(/\.$/, '');
 
 export const localeLegal = (lang) => (lang === 'ar' ? 'ar' : 'en');

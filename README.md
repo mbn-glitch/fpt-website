@@ -57,9 +57,11 @@ language switcher; see `docs/web-vis-1.md`). The desktop header is 76 px with th
 ## Facts come from the platform
 
 The site invents no rule, number or legal text. `src/data/rules.js` mirrors `fpt-platform` `RULES_V1` / `CATALOG_V1` / the affiliate tiers (every amount through `src/lib/money.jsx` — «50,000 USD», one no-break space, isolated; the product word is «Evaluation» in the six languages — RD2 rules 3.4 / 3.5);
-`src/data/legal.js` carries the entity line (**verbatim `LEGAL.entity.line`** — the same string as the platform footer and the foot of every e-mail,
-owner decision 3-ب of 4 Nov 2026; gate `scripts/check-entity-line.mjs` compares it with `../fpt-platform/config/legal.ts` when that checkout is
-present and with its pinned sha256 always), the simulated-accounts sentence (Risk Disclosure Statement § 2.1) and the four legal-document
+`src/data/legal.js` draws the group's **unified legal standard** (LEGAL-STANDARD-ROLLOUT-1, 10 Dec 2026 — it replaced the entity line of owner
+decision 3-ب) from ONE constant, `src/data/legal-standard.json`, a **byte copy of `fpt-platform/config/legal-standard.json`**: the footer measure on
+every page (the opening paragraph, the United Arab Emirates company's paragraph, a link to the full text), the full measure on `/about#legal`, the
+company's name and address on `/contact`; gate `scripts/check-entity-line.mjs` pins the file's sha256 always and compares its bytes with
+`../fpt-platform/config/legal-standard.json` when that checkout carries it), the simulated-accounts sentence (Risk Disclosure Statement § 2.1) and the four legal-document
 links (`https://app.fptraders.app/<ar|en>/legal/<terms|privacy|risk|refund>`), all copied verbatim from `fpt-platform/config/legal.ts` and
 `config/legal-texts/`. Previews carry the chip «بيانات تجريبية · SAMPLE».
 
@@ -108,7 +110,7 @@ npm run preview    # NOTE: vite preview rewrites every path to /index.html (SPA)
 | Gate | What it refuses |
 |---|---|
 | `scripts/check-logo-assets.mjs` | any file under `public/brand` that is not a byte copy of the package (v1.2.1 bytes — unchanged in v1.2.2), the superseded `og-1200x630.png`, any legacy v1 logo name, any Arabic / bilingual lockup served (CR-11) |
-| `scripts/check-entity-line.mjs` | an entity line that is not the verbatim `LEGAL.entity.line` of `fpt-platform/config/legal.ts` (platform checkout when present, pinned sha256 always) |
+| `scripts/check-entity-line.mjs` | a `src/data/legal-standard.json` that is not the pinned bytes of the unified legal standard (the platform's `config/legal-standard.json` when that checkout carries it, pinned sha256 always); a company of the site missing from it; any old entity wording left in `src/` |
 | `scripts/check-site-origin.mjs` | any retired host (`fptraders.com`, `crm.fptraders.com`) in `src/`, the sitemap, robots, the manifest, the worker or `index.html`; a sitemap URL or robots line off `https://fptraders.app`; fewer than 90 sitemap URLs; legal links off `https://app.fptraders.app` |
 | `scripts/check-glossary.mjs` (+ `--dist`) | «تحدي / Challenge / Défi / Desafío / Desafio / Zorluk / Meydan okuma» or MT4 / MT5 in any visible text — the six locales, the help content, and (after a build) the text of the 90 pages (RD2 rule 3.5: the product word is «تقييم / Evaluation»); the Arabic loss-limit names (WEBL-D13), «cBots» not «Expert Advisors / EAs» (ق-103), and in fr / es / pt / tr «Drawdown» with a daily / maximum / total qualifier — a rule name is the platform glossary's (ق-114) — and the bare word outside the quoted glossary mention and the About sentence (WEBL-D13 R3); `pricingPreview` rule names that differ from `challengePricing.rules` (WEBL-D34) |
 | `scripts/check-money.mjs` (+ `--dist`) | a currency sign, a «200K» short form or a spelled-out currency in the head texts (`meta.*`, `*.metaTitle / metaDescription`) of any locale (WEBL-D10); the percent form of the language in every locale value, help literal and rendered page (office decision ق-112: Turkish «%80», the other five «80 %», never «80%» — `percentForm`); an amount built by hand, the code before the number, a dollar sign, a double space before a unit; after a build: `currencyOrder` (an Arabic amount outside an LTR isolate) and `doubleSpaces` must be 0 on every page (RD2 rule 3.4: `src/lib/money.jsx` is the ONE format — number · no-break space · code, isolated) |
@@ -119,7 +121,7 @@ npm run preview    # NOTE: vite preview rewrites every path to /index.html (SPA)
 | `scripts/check-risk-line.mjs` | a missing or altered risk line, any other risk wording, any licence wording |
 | `scripts/check-lang-assets.mjs` | a product screen (`public/shots`) that does not exist in BOTH asset languages (ar · en), a literal `/shots/…` path outside `src/lib/shots.js`, a one-language picture referenced without a language choice, a served picture the register (`scripts/lib/lang-assets.mjs`) does not know, an SVG with `<text>` |
 | `scripts/check-translation-parity.mjs` | a translation (six locale files + the help centre) of an English text ≥ 60 characters that is shorter than 0.75 of it (0.55 for Arabic) or has a different number of sentences — a sentence that fell out of a translation (WEBL-D04 / D14); exceptions are named in `scripts/translation-parity-exceptions.json` |
-| `scripts/check-line-edges.mjs` (+ `--dist`) | a «·» separator in a locale value that is not glued to both neighbours with U+00A0, or a value that starts with «·» (WEBL-D30 / D31 — office decision ق-115: no separator at a line edge); after a build: an entity line whose dashes are not held to the word before them (`entityLineNodes`, WEBL-D16) or whose text is not the verbatim line |
+| `scripts/check-line-edges.mjs` (+ `--dist`) | a «·» separator in a locale value that is not glued to both neighbours with U+00A0, or a value that starts with «·» (WEBL-D30 / D31 — office decision ق-115: no separator at a line edge); after a build: a pre-rendered page whose footer does not draw the footer measure of the unified legal standard once, letter for letter and in order, or an About page without the full measure (LEGAL-STANDARD-ROLLOUT-1; it replaced WEBL-D16's dashes of the old entity line) |
 | `scripts/check-i18n-keys.mjs` | a key used in `src/` that is missing in any of the six locales; key sets that differ between locales |
 | `brand/scripts/verify-identity.mjs src public index.html` | non-token colours, deprecated colours, pure black, non-brand fonts, Arabic letter-spacing, red glows, glass cards, float / pulse animations, gradients, emoji, MT4/MT5, the old OG image |
 

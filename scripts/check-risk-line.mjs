@@ -41,6 +41,11 @@ const OTHER = [
   /Licen[cs]e No/i,
   /رقم (الترخيص|الرخصة)/,
 ];
+// LEGAL-STANDARD-ROLLOUT-1 (10 Dec 2026) — ONE NAMED EXCEPTION: the group's unified legal standard (src/data/legal-standard.json, a byte copy of
+// fpt-platform/config/legal-standard.json whose sha256 scripts/check-entity-line.mjs pins) writes the Mauritius company's licence number in its own
+// block. That file alone is excused from the two licence-number patterns alone; every other pattern still holds on it, and both still hold everywhere else.
+const STANDARD_FILE = 'src/data/legal-standard.json';
+const LICENCE_NUMBER = OTHER.slice(-2);
 const walk = (d, out = []) => {
   for (const e of readdirSync(d)) {
     if (e === 'node_modules' || e === '.git' || e === 'dist' || e === '.vercel') continue;
@@ -54,7 +59,7 @@ for (const f of [...walk(path.join(ROOT, 'src')), path.join(ROOT, 'index.html')]
   const rel = path.relative(ROOT, f);
   if (rel.endsWith('scripts/check-risk-line.mjs')) continue;
   readFileSync(f, 'utf8').split('\n').forEach((ln, i) => {
-    for (const re of OTHER) if (re.test(ln)) failures.push(`RISK-WORDING ${rel}:${i + 1}: ${ln.trim().slice(0, 100)}`);
+    for (const re of OTHER) if (!(rel === STANDARD_FILE && LICENCE_NUMBER.includes(re)) && re.test(ln)) failures.push(`RISK-WORDING ${rel}:${i + 1}: ${ln.trim().slice(0, 100)}`);
   });
 }
 for (const p of pass) console.log(`PASS ${p}`);

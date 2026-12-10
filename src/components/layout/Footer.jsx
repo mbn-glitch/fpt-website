@@ -3,16 +3,16 @@ import { useTranslation } from 'react-i18next';
 import Logo from '../brand/Logo.jsx';
 import RiskLine from '../brand/RiskLine.jsx';
 import { localizedPath } from '../../hooks/useLocalizedPath.js';
-import { entityLineNodes, SIMULATED_STATEMENT, LEGAL_DOCS, legalUrl, localeLegal } from '../../data/legal.js';
+import { standardFooter, SIMULATED_STATEMENT, LEGAL_DOCS, legalUrl, localeLegal } from '../../data/legal.js';
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '../../config/site.js';
 
 /**
  * Foot (WEB-VIS-1, design office frame w2, 7 Nov 2026 — kit .foot2): four columns 1.4fr / 1fr / 1fr / 1fr at 13 px / 1.8 in the muted colour — the 26 px lockup,
  * the tagline and the support mailbox (owner decision 18 — `help@fptraders.app`, platform setting `support.email`, as text); «Product» (how it works · sizes and
  * fees · rules · certificates), «Help» (FAQ · help centre · contact); «About» and the partner programme sit under the tagline in the first column, «Legal» (the four FPT documents published in the client area —
- * owner decision 3); then the 12 px legal block: the rights line, the ONE entity line VERBATIM from config/legal.ts (decision 3-ب), the fixed risk line
+ * owner decision 3); then the 12 px legal block: the rights line, the fixed risk line
  * «الاستثمار ينطوي على مخاطر» / "Investing involves risk" (fiper-brand v2.3.4 Q4 / R12 — the kit's paraphrase «التداول ينطوي على مخاطر» is not the decided wording)
- * and the simulated-accounts sentence from the Risk Disclosure Statement § 2.1 (decision 2) — four elements flowing as ONE 12 px paragraph (the kit's legal block). The relationship line lives ONCE per page under the header lockup
+ * and the simulated-accounts sentence from the Risk Disclosure Statement § 2.1 (decision 2) — three elements flowing as ONE 12 px paragraph (the kit's legal block) — and under them the footer measure of the unified legal standard (LEGAL-STANDARD-ROLLOUT-1, 10 Dec 2026), each of its paragraphs its own. The relationship line lives ONCE per page under the header lockup
  * (decisions 38-ب / 65) — the kit's «Fiper Pro Traders · Part of Fiper Global» foot line is therefore the tagline here. No floating WhatsApp button (decision 40-أ).
  */
 export default function Footer() {
@@ -20,6 +20,7 @@ export default function Footer() {
   const lang = i18n.language;
   const l = localeLegal(lang);
   const to = (p) => localizedPath(p, lang);
+  const standard = standardFooter(l);
 
   return (
     <footer className="fpt-web fpt-web-foot relative bg-bg">
@@ -64,11 +65,22 @@ export default function Footer() {
 
           <div className="fpt-web-foot-legal">
             <p>{t('footer.copyright')}</p>
-            {/* Owner decision 1 (1 Nov 2026) + 3-ب (4 Nov 2026): the ONE entity line VERBATIM from config/legal.ts, in the page language (English for every non-Arabic locale), after the rights line; WEBL-D16: a dash inside it never starts a line (entityLineNodes) */}
-            <p lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'} data-entity-line="true">{entityLineNodes(l)}</p>
             {/* The fixed risk line (fiper-brand v2.3.4 Q4 / R12) — then the simulated-accounts sentence (Risk Disclosure Statement v1.0 § 2.1, verbatim) */}
             <RiskLine lang={lang} className="text-xs" />
             <p lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'} data-simulated-statement="true">{SIMULATED_STATEMENT[l]}</p>
+            {/* LEGAL-STANDARD-ROLLOUT-1 (10 Dec 2026) — the footer measure of the unified legal standard, letter for letter from the ONE constant
+                (src/data/legal-standard.json = fpt-platform/config/legal-standard.json): the opening paragraph, the paragraph of the site's company
+                (the evaluation's — SITE_STANDARD_BLOCKS), then the link to the full text on the About page. It replaces the old entity
+                line (decision 3-ب); in the page language where the standard has one (Arabic, English), English for every other locale. */}
+            <div className="fpt-web-foot-standard" lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'} data-entity-line="true" data-legal-standard="footer">
+              <p data-legal-standard-part="intro">{standard.intro}</p>
+              {standard.companies.map((b) => (
+                <p key={b.key} data-legal-standard-part={b.key}>
+                  {b.lines.map((line, i) => <bdi key={line} className={i === 0 ? 'fpt-web-foot-company' : undefined}>{i > 0 ? ' ' : ''}{line}</bdi>)}
+                </p>
+              ))}
+              <p lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}><Link to={to('/about#legal')}>{t('web.footer.legalFull')}</Link></p>
+            </div>
           </div>
         </div>
       </div>

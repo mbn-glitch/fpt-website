@@ -1,0 +1,177 @@
+{
+  "_about": "THE ONE CONSTANT of the group's unified legal standard (LEGAL-STANDARD-ROLLOUT-1, the command centre, 10 Dec 2026 05:10, from the owner's orders of that night: «جميع المشاريع يجب ان تتبع هذا المعيار»; «الاسم انجليزي فقط»; «٢٣ بلا عمان»). Sections 1 (Arabic) and 2 (English) of that file, letter for letter — cut from the file by a script, never retyped: the opening paragraph, then one block a country (its name, then its lines as written). Never reworded or shortened here; the measures are derived from it by config/legal.ts and by nothing else. No line of «authorised activities» for the United Arab Emirates stands in it on purpose (it waits for the owner); Oman is not in it by the owner's decision.",
+  "ar": {
+    "intro": "تعمل مجموعة Fiper Global باسمها وبعلامتها التجارية المسجّلة «Fiper» في: موريشيوس، جورجيا، هولندا، تركيا، المغرب، العراق، لبنان، المملكة العربية السعودية، الإمارات العربية المتحدة، دولة قطر. تمارس كل شركة منها الأنشطة المصرّح لها بها في بلدها، بحسب ترخيصها أو سجلها المحلي.",
+    "blocks": [
+      {
+        "key": "mauritius",
+        "country": "موريشيوس",
+        "lines": [
+          "Fiper Global MAU",
+          "مرخّصة وخاضعة لرقابة هيئة الخدمات المالية في موريشيوس برخصة تاجر استثمار (خدمة كاملة، باستثناء ضمان الاكتتاب). هي التي تقدّم خدمات الوساطة والتداول وصناديق الاستثمار، والتعاقد في هذه الخدمات معها وحدها.",
+          "رقم الترخيص: GB23201759"
+        ]
+      },
+      {
+        "key": "georgia",
+        "country": "جورجيا",
+        "lines": [
+          "Fiper Markets LLC",
+          "مسجّلة في المنطقة الصناعية الحرة في تبليسي. تشغّل الموقع الرئيسي للمجموعة، وهي طرف التعاقد في بطاقة فايبر وبرنامج الشركاء.",
+          "رقم الشركة: 400378916",
+          "رقم التسجيل في المنطقة الحرة: TFZ/201223/01"
+        ]
+      },
+      {
+        "key": "saudi",
+        "country": "المملكة العربية السعودية",
+        "lines": [
+          "Fiper Global",
+          "شركة ذات مسؤولية محدودة، سجل تجاري بالرقم الموحد 7053725896.",
+          "العنوان: مبنى 8884، شارع المطار، حي سدرة، الرياض 13413.",
+          "أنشطتها المصرّح بها: أنشطة الخبرة الاستشارية الحاسوبية وإدارة المرافق الحاسوبية، والإعلان، وتنظيم المؤتمرات والمعارض التجارية.",
+          "ليست مؤسسة مالية ولا تقدّم خدمات مالية خاضعة للرقابة."
+        ]
+      },
+      {
+        "key": "uae",
+        "country": "الإمارات العربية المتحدة",
+        "lines": [
+          "Fiper Global LLC FZ",
+          "رقم تسجيل الشركة 2422384.",
+          "العنوان: ميدان جراند ستاند، الطابق السادس، طريق الميدان، ند الشبا، دبي.",
+          "ليست مؤسسة مالية ولا تقدّم خدمات مالية خاضعة للرقابة."
+        ]
+      },
+      {
+        "key": "netherlands",
+        "country": "هولندا",
+        "lines": [
+          "2408 Alphen aan den Rijn"
+        ]
+      },
+      {
+        "key": "turkiye",
+        "country": "تركيا",
+        "lines": [
+          "Sultan Selim, Şahinler, Kağıthane, İstanbul"
+        ]
+      },
+      {
+        "key": "morocco",
+        "country": "المغرب",
+        "lines": [
+          "13 rue Baït Lahm, angle rue Auguste Rodin, Casablanca 20340"
+        ]
+      },
+      {
+        "key": "iraq",
+        "country": "العراق",
+        "lines": [
+          "شارع المنصور، بغداد 10013"
+        ]
+      },
+      {
+        "key": "lebanon",
+        "country": "لبنان",
+        "lines": [
+          "El Khazen TYM Bldg, Barbar Abou Jaoude, Beirut"
+        ]
+      },
+      {
+        "key": "qatar",
+        "country": "دولة قطر",
+        "lines": [
+          "Lusail, Doha"
+        ]
+      }
+    ]
+  },
+  "en": {
+    "intro": "The group operates under the name Fiper Global and the registered trademark Fiper, with a presence in Mauritius, Georgia, the Netherlands, Türkiye, Morocco, Iraq, Lebanon, Saudi Arabia, the United Arab Emirates and Qatar. Each company carries out the activities authorised in its own country, under its local licence or registration.",
+    "blocks": [
+      {
+        "key": "mauritius",
+        "country": "Mauritius",
+        "lines": [
+          "Fiper Global MAU",
+          "Licensed and regulated by the Financial Services Commission of Mauritius as an Investment Dealer (Full Service Dealer, excluding Underwriting). It is the entity that provides the brokerage, trading and investment-fund services, and clients of those services contract with it alone.",
+          "Licence No. GB23201759"
+        ]
+      },
+      {
+        "key": "georgia",
+        "country": "Georgia",
+        "lines": [
+          "Fiper Markets LLC",
+          "Registered in the Tbilisi Free Industrial Zone. It operates the group's main website and is the contracting entity for the Fiper Card and the Partner Program.",
+          "Company ID 400378916",
+          "Free-zone registration TFZ/201223/01"
+        ]
+      },
+      {
+        "key": "saudi",
+        "country": "Saudi Arabia",
+        "lines": [
+          "Fiper Global",
+          "Limited liability company, commercial registration (unified number 7053725896).",
+          "Address: Building 8884, Airport Street, Sedra District, Riyadh 13413.",
+          "Authorised activities: computer consultancy and computer facilities management; advertising; organisation of conventions and trade shows.",
+          "It is not a financial institution and does not provide regulated financial services."
+        ]
+      },
+      {
+        "key": "uae",
+        "country": "United Arab Emirates",
+        "lines": [
+          "Fiper Global LLC FZ",
+          "Company registration number 2422384.",
+          "Address: Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai.",
+          "It is not a financial institution and does not provide regulated financial services."
+        ]
+      },
+      {
+        "key": "netherlands",
+        "country": "The Netherlands",
+        "lines": [
+          "2408 Alphen aan den Rijn"
+        ]
+      },
+      {
+        "key": "turkiye",
+        "country": "Türkiye",
+        "lines": [
+          "Sultan Selim, Şahinler, Kağıthane, İstanbul"
+        ]
+      },
+      {
+        "key": "morocco",
+        "country": "Morocco",
+        "lines": [
+          "13 rue Baït Lahm, angle rue Auguste Rodin, Casablanca 20340"
+        ]
+      },
+      {
+        "key": "iraq",
+        "country": "Iraq",
+        "lines": [
+          "Al-Mansour Street, Baghdad 10013"
+        ]
+      },
+      {
+        "key": "lebanon",
+        "country": "Lebanon",
+        "lines": [
+          "El Khazen TYM Bldg, Barbar Abou Jaoude, Beirut"
+        ]
+      },
+      {
+        "key": "qatar",
+        "country": "Qatar",
+        "lines": [
+          "Lusail, Doha"
+        ]
+      }
+    ]
+  }
+}

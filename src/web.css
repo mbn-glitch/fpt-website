@@ -108,9 +108,17 @@ html .fpt-web-foot .fpt-web-foot-legal, html .fpt-web-foot .fpt-web-foot-legal *
 .fpt-web-foot-legal { display: block; }
 .fpt-web-foot-legal p { display: inline; margin: 0; font-size: 12px; color: var(--web-muted); }
 /* WEBL-D16 (re-check R2, office decision ق-115): no text separator at a line edge — from 640 px the dash is glued to both neighbours with U+00A0 (it can
-   neither start nor end a line: «… L.L.C-FZ — registered …» breaks before «L.L.C-FZ» or after «registered»); below 640 px Arabic and English take the
+   neither start nor end a line); below 640 px Arabic and English take the
    treatment of the other four languages (each sentence its own paragraph, no separator) — see the phone block at the end of this file. */
 .fpt-web-foot-legal p + p::before { content: "\00a0—\00a0"; }
+/* LEGAL-STANDARD-ROLLOUT-1 (10 Dec 2026): the footer measure of the unified legal standard under the flowing legal paragraph — each of its paragraphs
+   its own block in every language and at every width (no separator character: the standard's text carries none), a company's name on its own line */
+.fpt-web-foot-legal .fpt-web-foot-standard { margin-top: 12px; max-width: 920px; }
+.fpt-web-foot-legal .fpt-web-foot-standard p { display: block; }
+.fpt-web-foot-legal .fpt-web-foot-standard p + p { margin-top: 8px; }
+.fpt-web-foot-legal .fpt-web-foot-standard p::before, .fpt-web-foot-legal .fpt-web-foot-standard p + p::before { content: none; }
+.fpt-web-foot-standard .fpt-web-foot-company { display: block; color: #fff; white-space: nowrap; }
+.fpt-web-foot-standard a { color: #fff; text-decoration: underline; text-underline-offset: 3px; display: inline-flex; align-items: center; min-height: 44px; }
 .fpt-web-foot-col1 { display: flex; flex-direction: column; }
 /* WEBL-D16: the «·» between the two links belongs to the FIRST link (it can no longer fall to the start of the next line) — on the desktop reference only;
    below 1024 px the pair is a wrapping flex row with a gap and NO separator character (re-check R1, see the block «below the desktop reference») */

@@ -3,7 +3,7 @@ import { MapPin, Mail, ArrowUpRight } from 'lucide-react';
 import SEO from '../components/SEO.jsx';
 import Section, { Eyebrow } from '../components/ui/Section.jsx';
 import WhatsAppCard from '../components/ui/WhatsAppCard.jsx';
-import { REGISTERED_ADDRESS, localeLegal } from '../data/legal.js';
+import { registeredOffice, REGISTERED_ADDRESS_QUERY, localeLegal } from '../data/legal.js';
 import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '../config/site.js';
 
 /**
@@ -15,8 +15,8 @@ import { SUPPORT_EMAIL, SUPPORT_MAILTO } from '../config/site.js';
 export default function Contact() {
   const { t, i18n } = useTranslation();
   const l = localeLegal(i18n.language);
-  const address = REGISTERED_ADDRESS[l];
-  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(REGISTERED_ADDRESS.en.join(', '))}`;
+  const office = registeredOffice(l);
+  const mapsHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(REGISTERED_ADDRESS_QUERY)}`;
 
   return (
     <>
@@ -59,9 +59,10 @@ export default function Contact() {
               <div className="min-w-0">
                 <div className="fpt-eyebrow">{t('contact.address.tag')}</div>
                 <h3 className="mt-2 text-2xl font-semibold leading-[1.3]">{t('contact.address.title')}</h3>
-                {/* the registered address exists in Arabic and English only (config/legal.ts): ITS language is declared, the translated card around it keeps the page's */}
+                {/* LEGAL-STANDARD-ROLLOUT-1: the company's name and its «Address: …» line as the United Arab Emirates block of the unified legal standard writes them (Arabic and English only): ITS language is declared, the translated card around it keeps the page's */}
                 <address className="mt-3 text-base text-secondary leading-relaxed not-italic" lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'}>
-                  {address.map((line) => <div key={line}>{line}</div>)}
+                  <div><bdi>{office.name}</bdi></div>
+                  <div><bdi>{office.address}</bdi></div>
                 </address>
                 <a href={mapsHref} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-1.5 min-h-11 text-base text-white/80 hover:text-white">
                   {t('contact.address.directions')} <ArrowUpRight size={14} className="flip-rtl" aria-hidden="true" />

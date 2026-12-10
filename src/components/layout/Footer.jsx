@@ -76,7 +76,11 @@ export default function Footer() {
               <p data-legal-standard-part="intro">{standard.intro}</p>
               {standard.companies.map((b) => (
                 <p key={b.key} data-legal-standard-part={b.key}>
-                  {b.lines.map((line, i) => <bdi key={line} className={i === 0 ? 'fpt-web-foot-company' : undefined}>{i > 0 ? ' ' : ''}{line}</bdi>)}
+                  {/* the company's name is its own line: the BLOCK is a plain span (it keeps the paragraph's direction and alignment — right in Arabic), the
+                      Latin name inside it stays isolated (<bdi>); a block-wide <bdi> took the Latin direction and stuck the name to the left (design chief, m-171425) */}
+                  {b.lines.map((line, i) => (i === 0
+                    ? <span key={line} className="fpt-web-foot-company"><bdi>{line}</bdi></span>
+                    : <bdi key={line}>{' '}{line}</bdi>))}
                 </p>
               ))}
               <p lang={lang} dir={lang === 'ar' ? 'rtl' : 'ltr'}><Link to={to('/about#legal')}>{t('web.footer.legalFull')}</Link></p>

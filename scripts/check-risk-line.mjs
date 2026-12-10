@@ -33,19 +33,22 @@ const app = readFileSync(path.join(ROOT, 'src/App.jsx'), 'utf8');
 if (!/<Footer\s*\/>/.test(app)) failures.push('App.jsx does not render <Footer /> for every route');
 
 // 2. no other risk wording anywhere in the sources (any other sentence fails — RISK-WORDING)
+// the two licence-number wordings, each by its own name (release-verifier's note on 667e1e42: named constants, not a position in the list)
+const LICENCE_NO_EN = /Licen[cs]e No/i;
+const LICENCE_NO_AR = /رقم (الترخيص|الرخصة)/;
 const OTHER = [
   /involves (substantial|significant|a high level of|considerable) risk/i,
   /risk of (losing|loss)/i,
   /مخاطر (جسيمة|كبيرة|عالية)/,
   /ينطوي تداول/,
-  /Licen[cs]e No/i,
-  /رقم (الترخيص|الرخصة)/,
+  LICENCE_NO_EN,
+  LICENCE_NO_AR,
 ];
 // LEGAL-STANDARD-ROLLOUT-1 (10 Dec 2026) — ONE NAMED EXCEPTION: the group's unified legal standard (src/data/legal-standard.json, a byte copy of
 // fpt-platform/config/legal-standard.json whose sha256 scripts/check-entity-line.mjs pins) writes the Mauritius company's licence number in its own
 // block. That file alone is excused from the two licence-number patterns alone; every other pattern still holds on it, and both still hold everywhere else.
 const STANDARD_FILE = 'src/data/legal-standard.json';
-const LICENCE_NUMBER = OTHER.slice(-2);
+const LICENCE_NUMBER = [LICENCE_NO_EN, LICENCE_NO_AR];
 const walk = (d, out = []) => {
   for (const e of readdirSync(d)) {
     if (e === 'node_modules' || e === '.git' || e === 'dist' || e === '.vercel') continue;

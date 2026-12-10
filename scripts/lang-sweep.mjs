@@ -26,6 +26,7 @@
  * Exit 1 on any finding (2 on a usage / environment error). Playwright is not a dependency of the site: it is taken from FPT_PLAYWRIGHT (a path to
  * playwright/index.mjs), else the fpt-platform checkout, else the capture tools folder; Chromium is the copy under ~/.cache/pw-cr10 (CHROME_PATH overrides).
  */
+import { STANDARD_LATIN_ON_ARABIC } from './lib/legal-standard.mjs';
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import net from 'node:net';
@@ -56,6 +57,7 @@ const localized = (r, l) => (l === 'en' ? r : r === '/' ? `/${l}` : `/${l}${r}`)
  * Every entry is a name, a code or a unit — never a sentence. A new Latin word on the Arabic page fails until it is translated or justified here.
  */
 const ALLOW_LATIN = [
+  ...STANDARD_LATIN_ON_ARABIC,                                                                              // LEGAL-STANDARD-ROLLOUT-1: the Latin lines of the Arabic standard itself — company names, and the addresses the owner's text keeps in Latin letters — read from the constant (scripts/lib/legal-standard.mjs), never retyped
   'Fiper Pro Traders', 'Fiper Global L.L.C-FZ', 'Fiper Global', 'Fiper Card', 'Fiper CRM', 'Fiper', 'FPT',   // the brand and its family (Latin in every language)
   'cTrader', 'cBots', 'cAlgo', 'cBot', 'iOS', 'Android', 'WhatsApp',                                        // third-party product names — «cBots» is the site's general term for trading robots (office decision ق-103, superseding m-000938): the first mention on a page reads «الروبوتات (cBots)», later ones «cBots»; the MetaTrader abbreviation is no longer allowed here
   'Profit Target', 'Max Daily Loss', 'Max Loss',                                                            // WEBL-D13 glossary entry (help «what-do-the-rule-names-mean»): the English rule names in brackets beside the Arabic names

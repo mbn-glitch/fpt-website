@@ -8,7 +8,8 @@
  *     FPT_PLATFORM_LEGAL_STANDARD): the two files are the same bytes. A platform checkout that does not carry the constant yet is SAID in the PASS
  *     line (sha256 only) and is not a failure: the pin already holds the bytes;
  *   - always: the companies the site draws exist in the constant with the shape the pages read (a name first; the UAE block's third line its address);
- *   - always: no old entity wording stands anywhere in src/ (the old line, the company's Arabic name, the old Arabic address).
+ *   - always: no old entity wording stands anywhere in src/ (the old line's own phrases, the company's Arabic name, the old Arabic address, and the
+ *     first edition's «LLC FZ»). The company's NAME «Fiper Global L.L.C-FZ» is the standard's own since v2 and is not old wording.
  * Re-pin the hash ONLY when the standard itself changed in the platform (the owner's text) — copy the file, never retype it.
  *   node scripts/check-entity-line.mjs → PASS / FAIL (exit 1)
  */
@@ -19,7 +20,8 @@ import { STANDARD, STANDARD_FILE, SITE_BLOCKS, OLD_ENTITY } from './lib/legal-st
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
 const PLATFORM = process.env.FPT_PLATFORM_LEGAL_STANDARD || path.join(ROOT, '..', 'fpt-platform', 'config', 'legal-standard.json');
-const PINNED = '90085793e5329a5aa8238562b5d13414931b84d35086b35cb1e399d4420f95cb';
+// v2 of the standard (10 Dec 2026 09:24, the owner's word of 09:21): the UAE company's name as its trade licence writes it — «Fiper Global L.L.C-FZ»
+const PINNED = 'dad132cf68d834cb0ce7bdd5bb74d5c20c46a773e125e3d524c47c02fcf68627';
 const bytes = readFileSync(STANDARD_FILE);
 const sha = createHash('sha256').update(bytes).digest('hex');
 const failures = [];

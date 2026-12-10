@@ -1,5 +1,5 @@
 {
-  "_about": "THE ONE CONSTANT of the group's unified legal standard (LEGAL-STANDARD-ROLLOUT-1, the command centre, 10 Dec 2026 05:10, from the owner's orders of that night: «جميع المشاريع يجب ان تتبع هذا المعيار»; «الاسم انجليزي فقط»; «٢٣ بلا عمان»). Sections 1 (Arabic) and 2 (English) of that file, letter for letter — cut from the file by a script, never retyped: the opening paragraph, then one block a country (its name, then its lines as written). Never reworded or shortened here; the measures are derived from it by config/legal.ts and by nothing else. No line of «authorised activities» for the United Arab Emirates stands in it on purpose (it waits for the owner); Oman is not in it by the owner's decision.",
+  "_about": "THE ONE CONSTANT of the group's unified legal standard (LEGAL-STANDARD-ROLLOUT-1, the command centre, 10 Dec 2026 05:10, from the owner's orders of that night: «جميع المشاريع يجب ان تتبع هذا المعيار»; «الاسم انجليزي فقط»; «٢٣ بلا عمان»). Sections 1 (Arabic) and 2 (English) of that file, letter for letter — cut from the file by a script, never retyped: the opening paragraph, then one block a country (its name, then its lines as written). Never reworded or shortened here; the measures are derived from it by config/legal.ts and by nothing else. No line of «authorised activities» for the United Arab Emirates stands in it on purpose (it waits for the owner); Oman is not in it by the owner's decision. SECOND EDITION (v2 of the standard, 10 Dec 2026 09:24, the owner's word of 09:21): the United Arab Emirates company's name is written as its trade licence writes it — «Fiper Global L.L.C-FZ»; nothing else changed.",
   "ar": {
     "intro": "تعمل مجموعة Fiper Global باسمها وبعلامتها التجارية المسجّلة «Fiper» في: موريشيوس، جورجيا، هولندا، تركيا، المغرب، العراق، لبنان، المملكة العربية السعودية، الإمارات العربية المتحدة، دولة قطر. تمارس كل شركة منها الأنشطة المصرّح لها بها في بلدها، بحسب ترخيصها أو سجلها المحلي.",
     "blocks": [
@@ -37,7 +37,7 @@
         "key": "uae",
         "country": "الإمارات العربية المتحدة",
         "lines": [
-          "Fiper Global LLC FZ",
+          "Fiper Global L.L.C-FZ",
           "رقم تسجيل الشركة 2422384.",
           "العنوان: ميدان جراند ستاند، الطابق السادس، طريق الميدان، ند الشبا، دبي.",
           "ليست مؤسسة مالية ولا تقدّم خدمات مالية خاضعة للرقابة."
@@ -124,7 +124,7 @@
         "key": "uae",
         "country": "United Arab Emirates",
         "lines": [
-          "Fiper Global LLC FZ",
+          "Fiper Global L.L.C-FZ",
           "Company registration number 2422384.",
           "Address: Meydan Grandstand, 6th floor, Meydan Road, Nad Al Sheba, Dubai.",
           "It is not a financial institution and does not provide regulated financial services."

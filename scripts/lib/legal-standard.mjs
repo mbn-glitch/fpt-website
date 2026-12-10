@@ -14,8 +14,9 @@ const m = legal.match(/SITE_STANDARD_BLOCKS = \[([^\]]*)\]/);
 if (!m) throw new Error('src/data/legal.js: SITE_STANDARD_BLOCKS not found');
 export const SITE_BLOCKS = [...m[1].matchAll(/'([a-z]+)'/g)].map((x) => x[1]);
 
-/** every old entity wording — none may stand in the source or on a page (the old line, its Arabic name, the old Arabic address) */
-export const OLD_ENTITY = [/L\.L\.C-FZ/, /ذ\.م\.م/, /غراندستاند/, /Operating the Fiper Pro Traders/, /المشغّل لبرنامج/, /registration no\. 2422384/];
+/** every old entity wording — none may stand in the source or on a page: the old line's own phrases, the company's Arabic name, the old Arabic address,
+ *  and the first edition's «Fiper Global LLC FZ». The NAME «Fiper Global L.L.C-FZ» is the standard's own since v2 (the trade licence's form) — not old wording. */
+export const OLD_ENTITY = [/Fiper Global LLC FZ/, /ذ\.م\.م/, /غراندستاند/, /Operating the Fiper Pro Traders/, /المشغّل لبرنامج/, /registration no\. 2422384/, /registered in the Meydan Free Zone/];
 
 /** the footer measure of a legal language: [part, text] in the order drawn — the opening paragraph, then each of the site's companies (its lines, a space between) */
 export const footerParts = (l) => [['intro', STANDARD[l].intro], ...SITE_BLOCKS.map((k) => { const b = STANDARD[l].blocks.find((x) => x.key === k); if (!b) throw new Error(`legal standard: no block «${k}»`); return [k, b.lines.join(' ')]; })];
@@ -44,3 +45,12 @@ export const standardProblems = (html, measure, l) => {
   for (const re of OLD_ENTITY) if (re.test(html)) out.push(`old entity wording ${re} on the page`);
   return out;
 };
+/** the Latin the ARABIC standard itself writes — its wholly Latin lines (company names, and the addresses the owner's text keeps in Latin letters) and the
+ *  registration codes inside its Arabic lines (a licence number, a free-zone number: a Latin word that carries a digit). The language sweep allows exactly
+ *  these on an Arabic page, read from the constant and never retyped (longest first, so «Fiper Global MAU» is taken before «Fiper Global»). */
+const AR_LINES = STANDARD.ar.blocks.flatMap((b) => b.lines);
+const HAS_ARABIC = /[\u0600-\u06FF]/;
+export const STANDARD_LATIN_ON_ARABIC = [...new Set([
+  ...AR_LINES.filter((x) => !HAS_ARABIC.test(x)),
+  ...AR_LINES.filter((x) => HAS_ARABIC.test(x)).flatMap((x) => x.match(/[A-Za-z][A-Za-z0-9/]*\d[A-Za-z0-9/]*/g) || []),
+])].sort((a, b) => b.length - a.length);

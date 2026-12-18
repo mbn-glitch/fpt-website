@@ -19,10 +19,13 @@ const routes = loadRoutes(path.join(ROOT, 'vercel.json'));
 const APP = 'https://app.fptraders.app';
 const Q = '?ref=TEST&next=%2Far%2Faccounts';
 /** The 36 client-app paths of the handoff (identical to scripts/check-redirects-live.mjs). */
-export const APP_PATHS = ['/ar/signin', '/en/signin', '/ar/signup', '/en/signup', '/ar/reset', '/en/verify', '/ar/2fa', '/ar/home', '/en/accounts', '/ar/accounts/acc_1', '/en/account', '/ar/shop',
+export const APP_PATHS = ['/ar/signin', '/en/signin', '/ar/reset', '/en/verify', '/ar/2fa', '/ar/home', '/en/accounts', '/ar/accounts/acc_1', '/en/account', '/ar/shop',
   '/en/shop/eval-50k', '/ar/checkout/ord_1', '/en/checkout/ord_1/return', '/ar/checkout/ord_1/transfer', '/en/orders', '/ar/orders/ord_1/receipt', '/en/payouts', '/ar/payouts/new',
   '/en/payouts/p_1/statement', '/ar/certificates', '/en/verify/ABC123', '/c/ABC123', '/ar/notifications', '/en/profile', '/ar/more', '/en/legal/terms', '/ar/legal/refund',
-  '/en/legal/privacy', '/ar/legal/risk', '/en/legal/delete-account', '/ar/manifest.webmanifest', '/mock-gateway/myfatoorah/tok_1', '/signin', '/signup'];
+  '/en/legal/privacy', '/ar/legal/risk', '/en/legal/delete-account', '/ar/manifest.webmanifest', '/mock-gateway/myfatoorah/tok_1', '/signin'];
+/** Sign-up goes to the unified app (backlog row 92, 18 Dec 2026): 302, the query carried as the proxy forwards it. */
+export const UNIFIED_SIGNUP_PATHS = ['/ar/signup', '/en/signup', '/signup', '/ar/signup/x'];
+const UNIFIED_REGISTER = 'https://my.fiper.io/register';
 /** Unknown / mistyped paths → the SITE's 404 page of the prefix language (decision 51): [path, language of the served 404 file]. */
 export const UNKNOWN_404 = [['/anything', 'en'], ['/this-page-does-not-exist', 'en'], ['/ar/anything', 'ar'], ['/ar/this-page-does-not-exist', 'ar'], ['/fr/typo', 'fr'], ['/es/nope', 'es'], ['/pt/nope', 'pt'], ['/tr/nope', 'tr'],
   ['/xx/typo', 'en'], ['/de/signin', 'en'], ['/fr/signin', 'fr'], ['/help/does-not-exist', 'en'], ['/ar/help/does-not-exist', 'ar'], ['/404', 'en'], ['/ar/404', 'ar'], ['/ar/challenges/extra', 'ar'], ['/challenges/extra', 'en'],
@@ -36,6 +39,7 @@ let pass = 0, fail = 0; const rows = [];
 const check = (name, ok, detail = '') => { rows.push(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  — ${detail}` : ''}`); ok ? pass++ : fail++; };
 const file404 = (lang) => path.join(DIST, lang === 'en' ? '404.html' : `${lang}/404.html`);
 for (const p of APP_PATHS) for (const q of ['', Q]) { const r = resolve(routes, DIST, p, q); check(`${p}${q} → 308 ${APP}${p}${q}`, r.status === 308 && r.location === `${APP}${p}${q}`, `${r.status} ${r.location ?? r.file ?? ''}`); }
+for (const p of UNIFIED_SIGNUP_PATHS) for (const q of ['', Q, '?ref=TEST1234']) { const r = resolve(routes, DIST, p, q); check(`${p}${q} → 302 ${UNIFIED_REGISTER}${q}`, r.status === 302 && r.location === `${UNIFIED_REGISTER}${q}`, `${r.status} ${r.location ?? r.file ?? ''}`); }
 for (const [p, lang] of UNKNOWN_404) { const r = resolve(routes, DIST, p); check(`${p} → 404 (${lang} page)`, r.status === 404 && r.file === file404(lang), `${r.status} ${r.location ?? (r.file ? path.relative(DIST, r.file) : 'no file')}`); }
 for (const p of SITE_200) { const r = resolve(routes, DIST, p); check(`${p} → 200`, r.status === 200 && Boolean(r.file), `${r.status} ${r.location ?? ''}`); }
 for (const [p, want] of SITE_REDIRECTS) { const r = resolve(routes, DIST, p); check(`${p} → 308 ${want}`, r.status === 308 && r.location === want, `${r.status} ${r.location ?? ''}`); }
@@ -54,5 +58,5 @@ for (const lang of LANGS) {
   check(`404 page ${lang}: title · lang/dir · h1 · risk · entity once · noindex`, probs.length === 0, probs.join(', '));
 }
 console.log(rows.filter((r) => r.startsWith('FAIL')).join('\n'));
-console.log(`check-routes: ${fail ? 'FAIL' : 'PASS'} — ${pass} pass / ${fail} fail (${APP_PATHS.length} app paths × 2 → 308 app. · ${UNKNOWN_404.length} unknown paths → the site's 404 of the prefix language · six 404 pages complete)`);
+console.log(`check-routes: ${fail ? 'FAIL' : 'PASS'} — ${pass} pass / ${fail} fail (${APP_PATHS.length} app paths × 2 → 308 app · ${UNIFIED_SIGNUP_PATHS.length} sign-up paths × 3 → 302 my.fiper.io/register. · ${UNKNOWN_404.length} unknown paths → the site's 404 of the prefix language · six 404 pages complete)`);
 process.exit(fail ? 1 : 0);

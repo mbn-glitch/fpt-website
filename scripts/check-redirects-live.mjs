@@ -13,10 +13,13 @@ const a = process.argv.slice(2); const opt = (n, d) => (a.includes(`--${n}`) ? a
 const BASE = (opt('base', '') || '').replace(/\/$/, ''); const APEX = a.includes('--apex'); const APP = 'https://app.fptraders.app';
 if (!BASE) { console.error('usage: --base <url> [--apex]'); process.exit(2); }
 const Q = '?ref=TEST&next=%2Far%2Faccounts';
-const APP_PATHS = ['/ar/signin', '/en/signin', '/ar/signup', '/en/signup', '/ar/reset', '/en/verify', '/ar/2fa', '/ar/home', '/en/accounts', '/ar/accounts/acc_1', '/en/account', '/ar/shop',
+const APP_PATHS = ['/ar/signin', '/en/signin', '/ar/reset', '/en/verify', '/ar/2fa', '/ar/home', '/en/accounts', '/ar/accounts/acc_1', '/en/account', '/ar/shop',
   '/en/shop/eval-50k', '/ar/checkout/ord_1', '/en/checkout/ord_1/return', '/ar/checkout/ord_1/transfer', '/en/orders', '/ar/orders/ord_1/receipt', '/en/payouts', '/ar/payouts/new',
   '/en/payouts/p_1/statement', '/ar/certificates', '/en/verify/ABC123', '/c/ABC123', '/ar/notifications', '/en/profile', '/ar/more', '/en/legal/terms', '/ar/legal/refund',
-  '/en/legal/privacy', '/ar/legal/risk', '/en/legal/delete-account', '/ar/manifest.webmanifest', '/mock-gateway/myfatoorah/tok_1', '/signin', '/signup'];
+  '/en/legal/privacy', '/ar/legal/risk', '/en/legal/delete-account', '/ar/manifest.webmanifest', '/mock-gateway/myfatoorah/tok_1', '/signin'];
+/** Sign-up goes to the unified app (backlog row 92, 18 Dec 2026): 302, the query carried as the proxy forwards it. */
+export const UNIFIED_SIGNUP_PATHS = ['/ar/signup', '/en/signup', '/signup', '/ar/signup/x'];
+const UNIFIED_REGISTER = 'https://my.fiper.io/register';
 const SITE_200 = ['/', '/ar', '/fr', '/es', '/pt', '/tr', '/challenges', '/ar/challenges', '/about', '/ar/help/challenges-rules', '/partners', '/tr/contact', '/sitemap.xml', '/robots.txt', '/sw.js', '/offline.html', '/site.webmanifest', '/brand/og-1200x630-ar.png', '/brand/og-1200x630-en.png', '/fonts/SUBSETS.json'];
 const SITE_404 = ['/api/webhooks/myfatoorah', '/api/webhooks/coinsbuy', '/api/webhooks/shuftipro', '/api/signout', '/api/x', '/fr/signin', '/help/does-not-exist', '/ar/help/does-not-exist', '/signinx', '/ar/legalx', '/c', '/404', '/ar/404'];
 /** Decision 51 / 53 — unknown paths → the site's 404 page in the language of the prefix: [path, lang of the served page]. */
@@ -44,6 +47,7 @@ for (const [p, lang] of UNKNOWN_404) {
 { const r = await head(`${BASE}/en/typo`); check('/en/typo → 308 /typo (then the English 404)', [301, 308].includes(r.status) && new URL(r.location, BASE).pathname === '/typo', `${r.status} ${r.location}`); }
 // Vercel answers its own (same-host) redirects with a RELATIVE Location — resolve it against BASE before comparing
 for (const [p, want] of SITE_REDIRECTS) { const r = await head(`${BASE}${p}`); const got = r.location ? new URL(r.location, BASE).href : ''; check(`${p} → 308 ${want}`, [301, 308].includes(r.status) && got.replace(/\/$/, '') === want.replace(/\/$/, ''), `${r.status} ${r.location}`); }
+for (const p of UNIFIED_SIGNUP_PATHS) { const r = await head(`${BASE}${p}?ref=TEST1234`); check(`${p}?ref=TEST1234 → 302 ${UNIFIED_REGISTER}?ref=TEST1234`, r.status === 302 && r.location === `${UNIFIED_REGISTER}?ref=TEST1234`, `${r.status} ${r.location}`); }
 { const r = await head(`${BASE}/ar/signin?ref=TEST`); check('?ref= preserved on /ar/signin', r.location === `${APP}/ar/signin?ref=TEST`, r.location); }
 if (APEX) {
   const host = new URL(BASE).host;

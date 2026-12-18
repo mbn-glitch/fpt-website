@@ -17,10 +17,14 @@ export const appLocale = (lang) => (lang === 'ar' ? 'ar' : 'en');
  *  and the cookie is host-only, so the ONLY way a referral survives the hop to `app.` is the query — FPT-DOMAIN-HANDOFF § 5). Same shape as the app's check. */
 export const REF_RE = /^[A-Za-z0-9-]{4,32}$/;
 
-/** An absolute URL into the client app: `appUrl('/signup', 'ar')` → https://app.fptraders.app/ar/signup, with `?ref=CODE` when a valid code is given. */
+/** Sign-up lives in the unified app (the owner's word: account-creation links return to unified; backlog row 92, 18 Dec 2026). Sign-in stays on the client app. */
+export const UNIFIED_REGISTER_URL = 'https://my.fiper.io/register';
+
+/** An absolute URL into the client app: `appUrl('/signin', 'ar')` → https://app.fptraders.app/ar/signin, with `?ref=CODE` when a valid code is given.
+ *  `/signup` goes to the unified app's sign-up (`UNIFIED_REGISTER_URL`, no locale segment) and carries `?ref=CODE` the same way. */
 export function appUrl(path = '/', lang = 'en', ref = '') {
   const p = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
-  const url = `${APP_ORIGIN}/${appLocale(lang)}${p}`;
+  const url = p === '/signup' ? UNIFIED_REGISTER_URL : `${APP_ORIGIN}/${appLocale(lang)}${p}`;
   return ref && REF_RE.test(ref) ? `${url}?ref=${encodeURIComponent(ref.toUpperCase())}` : url;
 }
 

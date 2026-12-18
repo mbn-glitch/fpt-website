@@ -32,6 +32,8 @@ const PORT = Number(opt('port', '4179'));
 const EXTERNAL = opt('base', '');
 const BASE = EXTERNAL || `http://127.0.0.1:${PORT}`;
 const APP_ORIGIN = 'https://app.fptraders.app';
+/** Sign-up lives in the unified app (backlog row 92, 18 Dec 2026): the one other address a menu row may leave to. */
+const UNIFIED_REGISTER = 'https://my.fiper.io/register';
 
 process.env.PLAYWRIGHT_BROWSERS_PATH ??= path.join(HOME, '.cache/pw-cr10');
 async function loadPlaywright() {
@@ -126,7 +128,7 @@ for (const project of PROJECTS) {
       const rows = await page.locator('#site-menu a').evaluateAll((as) => as.map((a) => ({ text: a.textContent.trim().slice(0, 40), href: a.getAttribute('href') })));
       for (let i = 0; i < rows.length; i++) {
         const row = rows[i];
-        if (/^https?:/.test(row.href)) { if (!row.href.startsWith(APP_ORIGIN)) fail(`menu row «${row.text}» leaves to ${row.href}`); continue; }
+        if (/^https?:/.test(row.href)) { if (!row.href.startsWith(APP_ORIGIN) && !row.href.startsWith(UNIFIED_REGISTER)) fail(`menu row «${row.text}» leaves to ${row.href}`); continue; }
         await goHome();
         await openMenu(page);
         try { await page.locator('#site-menu a').nth(i).click({ timeout: 5000 }); presses++; } catch (e) { fail(`menu row «${row.text}» cannot be pressed (${String(e).split('\n')[0].slice(0, 90)})`); continue; }

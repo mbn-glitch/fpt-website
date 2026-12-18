@@ -47,7 +47,9 @@ for (const [p, lang] of UNKNOWN_404) {
 { const r = await head(`${BASE}/en/typo`); check('/en/typo → 308 /typo (then the English 404)', [301, 308].includes(r.status) && new URL(r.location, BASE).pathname === '/typo', `${r.status} ${r.location}`); }
 // Vercel answers its own (same-host) redirects with a RELATIVE Location — resolve it against BASE before comparing
 for (const [p, want] of SITE_REDIRECTS) { const r = await head(`${BASE}${p}`); const got = r.location ? new URL(r.location, BASE).href : ''; check(`${p} → 308 ${want}`, [301, 308].includes(r.status) && got.replace(/\/$/, '') === want.replace(/\/$/, ''), `${r.status} ${r.location}`); }
-for (const p of UNIFIED_SIGNUP_PATHS) { const r = await head(`${BASE}${p}?ref=TEST1234`); check(`${p}?ref=TEST1234 → 302 ${UNIFIED_REGISTER}?ref=TEST1234`, r.status === 302 && r.location === `${UNIFIED_REGISTER}?ref=TEST1234`, `${r.status} ${r.location}`); }
+for (const p of UNIFIED_SIGNUP_PATHS) { const r = await head(`${BASE}${p}`); check(`${p} → 302 ${UNIFIED_REGISTER}`, r.status === 302 && r.location === UNIFIED_REGISTER, `${r.status} ${r.location}`); }
+// a partner code keeps the sign-up on the client app (the unified app does not hold the FPT partners yet)
+for (const p of UNIFIED_SIGNUP_PATHS) { const r = await head(`${BASE}${p}?ref=TEST1234`); check(`${p}?ref=TEST1234 → 302 ${APP}${p}?ref=TEST1234`, r.status === 302 && r.location === `${APP}${p}?ref=TEST1234`, `${r.status} ${r.location}`); }
 { const r = await head(`${BASE}/ar/signin?ref=TEST`); check('?ref= preserved on /ar/signin', r.location === `${APP}/ar/signin?ref=TEST`, r.location); }
 if (APEX) {
   const host = new URL(BASE).host;

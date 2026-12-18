@@ -1,7 +1,8 @@
 /**
  * A small, faithful simulator of the `routes` of vercel.json (the low-level routing of the Build Output API, which the high-level
  * `redirects` / `headers` / `trailingSlash` of earlier rounds compiled to — `vercel build` → .vercel/output/config.json, 4 Nov 2026):
- *   main phase   — every route before a `handle` entry, in order: `src` (a regex on the pathname, anchored by the author) → a redirect
+ *   main phase   — every route before a `handle` entry, in order: `src` (a regex on the pathname, anchored by the author; `has` of type query + key only:
+ *                  the route applies when the query carries that key) → a redirect
  *                  (`status` 3xx + `headers.Location` with `$1…` substitutions; the proxy forwards the query string), or response headers with
  *                  `continue: true` (collected, matching goes on), or `dest` (a rewrite);
  *   filesystem   — the static output: `<path>` as a file, or `<path>/index.html` (cleanUrls is off: `/ar/404` is NOT `/ar/404.html`);
@@ -45,6 +46,7 @@ export function resolve(routes, dist, pathname, search = '') {
   let p = pathname;
   for (const r of routes.main) {
     const m = r.re.exec(p); if (!m) continue;
+    if (r.has && !r.has.every((h) => { if (h.type !== 'query' || h.value !== undefined) throw new Error(`unsupported has ${JSON.stringify(h)}`); return new URLSearchParams(search).has(h.key); })) continue;
     if (r.continue) { Object.assign(headers, r.headers || {}); continue; }
     if (r.headers?.Location && r.status) { const loc = sub(r.headers.Location, m); return { status: r.status, location: loc.includes('?') || !search ? loc : `${loc}${search}`, headers }; }
     if (r.dest) { p = sub(r.dest, m); if (r.status) return { status: r.status, file: fileFor(dist, p), headers }; break; }

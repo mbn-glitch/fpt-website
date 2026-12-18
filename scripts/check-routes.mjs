@@ -39,7 +39,9 @@ let pass = 0, fail = 0; const rows = [];
 const check = (name, ok, detail = '') => { rows.push(`${ok ? 'PASS' : 'FAIL'}  ${name}${detail ? `  — ${detail}` : ''}`); ok ? pass++ : fail++; };
 const file404 = (lang) => path.join(DIST, lang === 'en' ? '404.html' : `${lang}/404.html`);
 for (const p of APP_PATHS) for (const q of ['', Q]) { const r = resolve(routes, DIST, p, q); check(`${p}${q} → 308 ${APP}${p}${q}`, r.status === 308 && r.location === `${APP}${p}${q}`, `${r.status} ${r.location ?? r.file ?? ''}`); }
-for (const p of UNIFIED_SIGNUP_PATHS) for (const q of ['', Q, '?ref=TEST1234']) { const r = resolve(routes, DIST, p, q); check(`${p}${q} → 302 ${UNIFIED_REGISTER}${q}`, r.status === 302 && r.location === `${UNIFIED_REGISTER}${q}`, `${r.status} ${r.location ?? r.file ?? ''}`); }
+// a visit carrying a partner code (?ref=) stays on the client app's sign-up — the code is the partner's attribution, which the unified app does not hold yet
+for (const p of UNIFIED_SIGNUP_PATHS) for (const q of [Q, '?ref=TEST1234']) { const r = resolve(routes, DIST, p, q); check(`${p}${q} → 302 ${APP}${p}${q}`, r.status === 302 && r.location === `${APP}${p}${q}`, `${r.status} ${r.location ?? r.file ?? ''}`); }
+for (const p of UNIFIED_SIGNUP_PATHS) for (const q of ['', '?next=%2Far%2Faccounts']) { const r = resolve(routes, DIST, p, q); check(`${p}${q} → 302 ${UNIFIED_REGISTER}${q}`, r.status === 302 && r.location === `${UNIFIED_REGISTER}${q}`, `${r.status} ${r.location ?? r.file ?? ''}`); }
 for (const [p, lang] of UNKNOWN_404) { const r = resolve(routes, DIST, p); check(`${p} → 404 (${lang} page)`, r.status === 404 && r.file === file404(lang), `${r.status} ${r.location ?? (r.file ? path.relative(DIST, r.file) : 'no file')}`); }
 for (const p of SITE_200) { const r = resolve(routes, DIST, p); check(`${p} → 200`, r.status === 200 && Boolean(r.file), `${r.status} ${r.location ?? ''}`); }
 for (const [p, want] of SITE_REDIRECTS) { const r = resolve(routes, DIST, p); check(`${p} → 308 ${want}`, r.status === 308 && r.location === want, `${r.status} ${r.location ?? ''}`); }
@@ -58,5 +60,5 @@ for (const lang of LANGS) {
   check(`404 page ${lang}: title · lang/dir · h1 · risk · entity once · noindex`, probs.length === 0, probs.join(', '));
 }
 console.log(rows.filter((r) => r.startsWith('FAIL')).join('\n'));
-console.log(`check-routes: ${fail ? 'FAIL' : 'PASS'} — ${pass} pass / ${fail} fail (${APP_PATHS.length} app paths × 2 → 308 app · ${UNIFIED_SIGNUP_PATHS.length} sign-up paths × 3 → 302 my.fiper.io/register. · ${UNKNOWN_404.length} unknown paths → the site's 404 of the prefix language · six 404 pages complete)`);
+console.log(`check-routes: ${fail ? 'FAIL' : 'PASS'} — ${pass} pass / ${fail} fail (${APP_PATHS.length} app paths × 2 → 308 app · ${UNIFIED_SIGNUP_PATHS.length} sign-up paths × 2 → 302 my.fiper.io/register, × 2 with ?ref → 302 app. · ${UNKNOWN_404.length} unknown paths → the site's 404 of the prefix language · six 404 pages complete)`);
 process.exit(fail ? 1 : 0);

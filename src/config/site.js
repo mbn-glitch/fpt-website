@@ -21,11 +21,15 @@ export const REF_RE = /^[A-Za-z0-9-]{4,32}$/;
 export const UNIFIED_REGISTER_URL = 'https://my.fiper.io/register';
 
 /** An absolute URL into the client app: `appUrl('/signin', 'ar')` → https://app.fptraders.app/ar/signin, with `?ref=CODE` when a valid code is given.
- *  `/signup` goes to the unified app's sign-up (`UNIFIED_REGISTER_URL`, no locale segment) and carries `?ref=CODE` the same way. */
+ *  `/signup` without a partner code goes to the unified app's sign-up (`UNIFIED_REGISTER_URL`, no locale segment); WITH a valid code it stays on
+ *  the client app's sign-up with `?ref=CODE`, so the partner keeps the client (until the unified app accepts FPT partner codes). */
 export function appUrl(path = '/', lang = 'en', ref = '') {
   const p = path === '/' ? '' : path.startsWith('/') ? path : `/${path}`;
-  const url = p === '/signup' ? UNIFIED_REGISTER_URL : `${APP_ORIGIN}/${appLocale(lang)}${p}`;
-  return ref && REF_RE.test(ref) ? `${url}?ref=${encodeURIComponent(ref.toUpperCase())}` : url;
+  const hasRef = Boolean(ref && REF_RE.test(ref));
+  // a visit that carries a partner code signs up on the client app, where the code becomes the partner's attribution — the unified app does not
+  // hold the FPT partners yet (8 of 10 have no row there, ops' read of 18 Dec 2026), so sending the code there would lose the partner's client
+  const url = p === '/signup' && !hasRef ? UNIFIED_REGISTER_URL : `${APP_ORIGIN}/${appLocale(lang)}${p}`;
+  return hasRef ? `${url}?ref=${encodeURIComponent(ref.toUpperCase())}` : url;
 }
 
 export const SIGNUP_PATH = '/signup';
